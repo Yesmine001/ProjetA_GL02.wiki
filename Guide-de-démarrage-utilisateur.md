@@ -4,8 +4,8 @@ Voici le Guide de démarrage utilisateur du sujet du sujet A.
 
 1. Il vous faudra Node.Js sur votre ordinateur, il est disponible sur [ce lien](https://nodejs.org/en/download)
 2. Il faudra ensuite cloner l'actuel dépôt GitHub pour pouvoir accéder au projet [(Plus d'informations)](https://docs.github.com/fr/repositories/creating-and-managing-repositories/cloning-a-repository)
-3. Enter avec votre invite de commande dans le répertoire du projet
-4. Ensuite il vous faudra mettre à jour le projet avec la commande suivante : `npm install`
+3. Entrer avec votre invite de commande dans le répertoire du projet
+4. Ensuite il vous faudra mettre à jour le projet avec la commande suivante (**dans le dossier Parseur**) : `npm install`
 
 # Démarrage de l'application
 
