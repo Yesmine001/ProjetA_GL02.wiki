@@ -1,1 +1,1 @@
-Guide de démarrage utilisateur.
+Voici le Guide de démarrage du sujet du sujet A.
