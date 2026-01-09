@@ -1,4 +1,4 @@
-Bienvenue sur le ProjetA GL02 de l'équipe JAVAHOOLICS.
+Bienvenue sur le ProjetA GL02 de l'équipe JAVAHOLICS.
 
 Vous pouvez accéder à 2 différents guides : 
 - [Guide des utilisateurs](https://github.com/Yesmine001/ProjetA_GL02/wiki/Guide-de-d%C3%A9marrage-utilisateur)
@@ -7,7 +7,7 @@ Vous pouvez accéder à 2 différents guides :
 Vous trouverez aussi le cahier de tests de la situation : 
 [Cahier de tests](https://docs.google.com/document/d/1G6Bdkzf3aXyCb-ubTlP7A-hAWw4VPwBHAivCQxqkcQ0/edit?usp=sharing)
 
-Membre de l'équipe JavaHoolics : 
+Membre de l'équipe Javaholics : 
 - Thomas CHARPENTIER
 - Ilias CHOUHIB
 - Gabriel EWENCZYK
