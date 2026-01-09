@@ -26,9 +26,11 @@ L’application repose donc sur un état interne (données chargées). De nombre
 3.1 Parseur/caporalCli.js (CLI / interface)
 Responsabilités : définition des commandes Caporal, validation et normalisation des arguments, appels aux fonctions métier, affichage des résultats et des erreurs.
 Bonne pratique : garder la CLI la plus fine possible (aucune logique métier complexe). Centraliser la gestion d’erreurs et uniformiser les messages.
+
 3.2 Parseur/CRUParser.js (parsing / validation)
 Responsabilités : lecture de la syntaxe CRU, validation de cohérence, construction de la représentation interne (cours, salles, créneaux).
 Bonne pratique : éviter toute dépendance de CRUParser vers les modules métier ; le parseur doit rester testable de manière indépendante.
+
 3.3 fonction/ (cœur métier)
 Responsabilités : calculs de capacités, recherche de salles, calcul de disponibilités, détection de recouvrements, génération d’exports (HTML, iCalendar).
 Recommandation : éviter un fichier unique trop volumineux ; découper en sous-modules (capacite.js, disponibilite.js, overlaps.js, exportIcal.js, utils/time.js).
@@ -42,6 +44,7 @@ Recommandations :
 •	Valider les dates avant génération : si startDate > endDate, refuser la commande avec un message explicite.
 •	Ajouter des tests unitaires sur la validation et des tests d’intégration CLI.
 •	Afficher un exemple de commande correcte en cas d’erreur.
+
 4.2 Parse d’un fichier .cru inexistant : crash Node.js (Issue #4)
 Problème : parseFile sur un chemin inexistant déclenche une erreur (TypeError) et fait planter le programme.
 Reproduction : parseFile SujetA_data/UV/edt.cru (fichier absent)
@@ -49,6 +52,7 @@ Recommandations :
 •	Vérifier l’existence du fichier avant lecture (fs.existsSync / fs.access).
 •	Gérer les erreurs fs.readFile et retourner un message clair sans stacktrace.
 •	Ne pas appeler le parseur si la lecture du fichier échoue.
+
 4.3 Import de fichiers : recouvrements détectés et parsing refusé (Issue #2)
 Problème : certains fichiers .cru contiennent des recouvrements (overlaps). Le parseur s’arrête et refuse d’ajouter les données, ce qui empêche l’utilisation des fichiers pourtant annoncés comme fonctionnels selon les jeux de données.
 Recommandations :
@@ -56,18 +60,21 @@ Recommandations :
 •	Si politique tolérante : importer toutes les données et marquer les conflits pour affichage à l’utilisateur.
 •	Ajouter un mode CLI : --strict-overlaps / --allow-overlaps.
 •	Améliorer le message d’erreur : inclure le nombre total de conflits et un résumé.
+
 4.4 iCalendar : absence de --output provoque un freeze (Issue #1)
 Problème : la commande icalendar peut bloquer le CMD si l’option --output n’est pas fournie, alors que la sortie devrait être optionnelle.
 Recommandations :
 •	Définir un nom de fichier par défaut (ex. schedule_export.ics) quand --output est absent.
 •	S’assurer que la commande retourne toujours au prompt (pas de blocage sur une promesse ou un flux).
-•	Ajouter un test d’intégration : exécuter icalendar sans --output et vérifier la terminaison.
+•	Ajouter un test d’intégration : exécuter icalendar sans --output et vérifier la terminaison
+
 4.5 Le parseur ne parse pas toutes les données / multi-fichiers (Issue #11)
 Problème : le parseur lit un seul fichier à la fois ; le besoin exprimé est de parser un ensemble de fichiers .cru (de AB à ST) et fusionner les données.
 Recommandations :
 •	Ajouter une commande parseDir <dossier> ou parseAll <pattern> pour charger plusieurs fichiers.
 •	Gérer la fusion des données (déduplication des salles/cours, gestion des conflits).
 •	Optimiser le pipeline (parsing asynchrone, progression, gestion des erreurs fichier par fichier).
+
 4.6 Autocomplétion des commandes (proposition d’amélioration mentionnée)
 Problème : en mode interactif, l’absence d’autocomplétion réduit l’efficacité d’utilisation.
 Recommandations :
@@ -91,5 +98,6 @@ Les améliorations ci-dessous priorisent la fiabilité, la cohérence de l’int
 •	Charger : parseFile Parseur/valideEdt.cru
 •	Vérifier : showData
 •	Tester : capaciteMax S104
+
 6.2 Exemple de test d’intégration CLI (piping)
 printf "parseFile Parseur/valideEdt.cru\ncapaciteMax S104\nexit\n" | node Parseur/caporalCli.js start
