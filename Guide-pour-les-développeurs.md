@@ -1,10 +1,14 @@
 Guide développeur – Projet_GL02
 Maintenance, organisation du programme et pistes d’évolution à moyen terme
 
-1. Objectif du projet
+**1. Objectif du projet**
+
+
 Ce projet permet de gérer l’emploi du temps des salles de travail universitaires à partir de fichiers CRU (.cru). Il fournit une application en ligne de commande permettant de parser un ou plusieurs fichiers .cru, d’interroger les capacités des salles, de calculer des disponibilités, et de générer des exports (HTML, iCalendar).
 Le programme est pensé comme une application interactive : on lance la CLI, on charge des données, puis on exécute des commandes sur l’état courant.
-2. Organisation du programme
+
+**2. Organisation du programme**
+
 2.1 Arborescence (vue logique)
 Les répertoires principaux sont :
 •	Parseur/ : contient la CLI interactive (caporalCli.js) et le parseur CRU (CRUParser.js, etc.).
@@ -16,7 +20,9 @@ Principe de maintenance : Parseur/ reste centré sur la lecture/validation des f
 3) Le parseur lit et valide le fichier puis produit une structure de données interne.
 4) Les fonctions métier exploitent cette structure pour répondre aux requêtes (capacité, disponibilités, exports).
 L’application repose donc sur un état interne (données chargées). De nombreuses améliorations portent sur la fiabilisation et l’homogénéisation de cet état.
-3. Modules principaux et responsabilités
+
+**3. Modules principaux et responsabilités**
+
 3.1 Parseur/caporalCli.js (CLI / interface)
 Responsabilités : définition des commandes Caporal, validation et normalisation des arguments, appels aux fonctions métier, affichage des résultats et des erreurs.
 Bonne pratique : garder la CLI la plus fine possible (aucune logique métier complexe). Centraliser la gestion d’erreurs et uniformiser les messages.
@@ -26,7 +32,9 @@ Bonne pratique : éviter toute dépendance de CRUParser vers les modules métier
 3.3 fonction/ (cœur métier)
 Responsabilités : calculs de capacités, recherche de salles, calcul de disponibilités, détection de recouvrements, génération d’exports (HTML, iCalendar).
 Recommandation : éviter un fichier unique trop volumineux ; découper en sous-modules (capacite.js, disponibilite.js, overlaps.js, exportIcal.js, utils/time.js).
-4. Problèmes identifiés et recommandations (basées sur les issues)
+
+**4. Problèmes identifiés et recommandations (basées sur les issues)**
+
 4.1 Génération iCalendar : date de début supérieure à la date de fin (Issue #10)
 Problème : la commande icalendar accepte une date de début postérieure à la date de fin et génère un fichier .ics syntaxiquement correct mais incohérent et inutilisable.
 Reproduction : icalendar 2026-01-01 2025-01-01 LE03
@@ -65,7 +73,9 @@ Problème : en mode interactif, l’absence d’autocomplétion réduit l’effi
 Recommandations :
 •	Activer l’autocomplétion via readline (complétion des commandes et éventuellement des IDs salle/UE).
 •	Documenter la fonctionnalité et ajouter une option pour la désactiver si besoin.
-5. Pistes d’évolution à moyen terme
+
+**5. Pistes d’évolution à moyen terme**
+
 Les améliorations ci-dessous priorisent la fiabilité, la cohérence de l’interface et la testabilité.
 •	Uniformiser les commandes (toutes acceptent -f <fichier> ou toutes utilisent l’état chargé).
 •	Ajouter des validateurs d’arguments (jour, heure, dates) avec normalisation et messages d’erreur explicites.
@@ -73,7 +83,9 @@ Les améliorations ci-dessous priorisent la fiabilité, la cohérence de l’int
 •	Mettre en place une suite de tests (unitaires + intégration CLI) et une CI (npm test).
 •	Ajouter le parsing multi-fichiers (parseDir/parseAll) et une stratégie de fusion des données.
 •	Fiabiliser l’export iCalendar (validation, valeurs par défaut, gestion d’erreurs).
-6. Procédures de maintenance et tests
+
+**6. Procédures de maintenance et tests**
+
 6.1 Debug rapide
 •	Lancer : node Parseur/caporalCli.js start
 •	Charger : parseFile Parseur/valideEdt.cru
